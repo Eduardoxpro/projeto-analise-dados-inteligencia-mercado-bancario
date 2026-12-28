@@ -1,0 +1,18 @@
+# Credenciais e variáveis de ambiente
+.env
+
+# Ambiente virtual Python
+.venv/
+
+# Dados brutos locais (CSVs)
+dados/
+
+# Cache e arquivos temporários do Python
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
