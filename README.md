@@ -1,6 +1,25 @@
 # Inteligência de Mercado no Setor Bancário Brasileiro
 
-Análise de expansão regional, encolhimento de agências físicas e substituição por correspondentes bancários e cooperativas de crédito no Brasil, cruzando **86.123 estabelecimentos** da Receita Federal (CNPJ), **5.571 municípios** do IBGE e **218.448 registros mensais** de emprego formal do Novo CAGED.
+Análise de inteligência de mercado e expansão regional no setor bancário brasileiro, cruzando **86.123 estabelecimentos** da Receita Federal (CNPJ), **5.571 municípios** do IBGE e **218.448 registros mensais** de emprego formal do Novo CAGED.
+
+---
+
+## Contexto de Negócio e Objetivo
+
+### O Problema
+Com o avanço da digitalização financeira (Pix, bancos digitais e redução de custos operacionais), os bancos tradicionais brasileiros passaram a encerrar milhares de agências físicas nos últimos anos. Apesar disso, a demanda por crédito, folha de pagamento, atendimento PJ e serviços financeiros locais continua crescendo em diversos polos econômicos do país — criando lacunas de atendimento e abrindo espaço para modelos alternativos, como **cooperativas de crédito** e **correspondentes bancários**.
+
+### Objetivo do Projeto
+Construir uma análise de **Inteligência de Mercado e Expansão Regional** capaz de orientar decisões estratégicas de instituições financeiras com base em dados públicos reais, respondendo a três frentes complementares:
+
+1. **Diagnóstico de retração:** mapear em quais portes de municípios a rede bancária tradicional está encolhendo com mais intensidade.
+2. **Prospecção de mercados "Oceano Azul":** identificar municípios brasileiros com alta geração de renda (PIB per capita) e dinamismo do mercado de trabalho (Novo CAGED), mas ainda com baixa densidade bancária ativa.
+3. **Dinâmica competitiva e substituição de canais:** medir se correspondentes bancários e cooperativas de crédito estão ocupando o vácuo deixado pelo fechamento de agências tradicionais — e onde ainda existem déficits de cobertura.
+
+### Para quem esta análise gera valor
+- **Cooperativas de crédito (ex.: Sicoob, Sicredi, Cresol):** priorização de praças para abertura de novos pontos de atendimento e captura de carteira PJ/folha.
+- **Bancos digitais e redes de correspondentes:** identificação de cidades subatendidas para expansão *asset-light* via parceiros locais.
+- **Bancos tradicionais:** apoio à decisão de reestruturação de rede (fechamento vs. conversão em unidades leves de negócios/investimentos).
 
 ---
 
@@ -25,15 +44,7 @@ Análise de expansão regional, encolhimento de agências físicas e substituiç
 
 ## Arquitetura, Dados e Qualidade
 
-```mermaid
-flowchart LR
-    BQ["BigQuery\n(Base dos Dados)"] -->|Extração filtrada CSV| PG["PostgreSQL / Supabase\nStar Schema"]
-    PG --> V1["vw_saldo_agencias_5a"]
-    PG --> V2["vw_oceano_azul_bancario"]
-    PG --> V3["vw_substituicao_bancaria"]
-    V1 & V2 & V3 -->|SQLAlchemy + pandas| PY["src/gerar_graficos.py\n(Plotly + Kaleido)"]
-    PY --> IMG["Gráficos Executivos (.png)"]
-```
+![Arquitetura e Estrutura — Inteligência de Mercado Bancário](images/00_arquitetura_excalidraw.png)
 
 ### Fontes de Dados e Modelagem (Star Schema)
 - **`dim_municipios` (IBGE — 5.571 linhas):** código IBGE, nome, UF, macrorregião, população e PIB per capita.
@@ -126,6 +137,7 @@ Destaques estratégicos dentro do Top 20 (critérios: população ≥ 20 mil, PI
 ```text
 Projeto 01/
 ├── images/
+│   ├── 00_arquitetura_excalidraw.png   # Diagrama de arquitetura e estrutura do projeto
 │   ├── 01_saldo_agencias_5a.png        # Gráfico 1 — Aberturas, fechamentos e saldo por porte
 │   ├── 02_oceano_azul_bancario.png     # Gráfico 2 — Top 20 municípios "Oceano Azul"
 │   └── 03_substituicao_bancaria.png    # Gráfico 3 — Taxa e mix de substituição (Top 30)
